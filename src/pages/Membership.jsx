@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowUpRight, Check, Minus, Sparkles } from "lucide-react";
-import "../styles/Membership.css";
+import "../styles/MemberShip.css";
 
 // Placeholder prices: apni asli prices se replace karein (PKR / month)
 const plans = [
