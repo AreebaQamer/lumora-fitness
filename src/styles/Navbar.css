@@ -1,0 +1,354 @@
+
+/* =====================================
+   LUMORA — COLORFUL LUXURY NAVBAR
+===================================== */
+
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  width: 100%;
+  background: rgba(250, 247, 240, 0.96);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(190, 151, 98, 0.3);
+  box-shadow: 0 5px 25px rgba(55, 36, 23, 0.07);
+}
+
+.navbar-inner {
+  width: 100%;
+  max-width: 1500px;
+  min-height: 94px;
+  margin: 0 auto;
+  padding: 0 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 35px;
+}
+
+/* LOGO */
+
+.logo {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  text-decoration: none;
+  line-height: 1;
+}
+
+.logo-name {
+  color: #38271e;
+  font-family: var(--heading, "Playfair Display", Georgia, serif);
+  font-size: 31px;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  transition: color 0.3s ease;
+}
+
+.logo:hover .logo-name {
+  color: #a47746;
+}
+
+.logo-dot {
+  color: #c69b61;
+}
+
+.logo-subtitle {
+  margin-top: 8px;
+  color: #a17d5b;
+  font-family: var(--sans, "DM Sans", Arial, sans-serif);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.31em;
+}
+
+/* DESKTOP NAV */
+
+.desktop-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(14px, 2vw, 29px);
+}
+
+.nav-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 0;
+  color: #66574a;
+  font-family: var(--sans, "DM Sans", Arial, sans-serif);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.desktop-nav .nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 5px;
+  width: 0;
+  height: 2px;
+  border-radius: 5px;
+  background: linear-gradient(90deg, #c69b61, #a96f4d);
+  transition: width 0.3s ease;
+}
+
+.desktop-nav .nav-link:hover,
+.desktop-nav .nav-link.active {
+  color: #a47746;
+}
+
+.desktop-nav .nav-link:hover::after,
+.desktop-nav .nav-link.active::after {
+  width: 100%;
+}
+
+/* DESKTOP BOOK SESSION CTA */
+
+.nav-cta {
+  min-height: 49px;
+  padding: 0 9px 0 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 17px;
+  flex-shrink: 0;
+  background: #39291f;
+  border: 1px solid #39291f;
+  color: #f8efe1;
+  font-family: var(--sans, "DM Sans", Arial, sans-serif);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.13em;
+  text-decoration: none;
+  box-shadow: 0 5px 15px rgba(55, 37, 25, 0.15);
+  transition: all 0.3s ease;
+}
+
+.nav-cta:hover {
+  background: linear-gradient(135deg, #d7b47e, #bd9058);
+  border-color: #bd9058;
+  color: #34251b;
+  transform: translateY(-3px);
+  box-shadow: 0 9px 22px rgba(166, 121, 69, 0.2);
+}
+
+.nav-cta-icon {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.13);
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.nav-cta:hover .nav-cta-icon {
+  background: rgba(255, 255, 255, 0.35);
+  transform: translate(2px, -2px);
+}
+
+/* MOBILE MENU TOGGLE */
+
+.menu-toggle {
+  display: none;
+  width: 45px;
+  height: 45px;
+  padding: 0;
+  align-items: center;
+  justify-content: center;
+  background: #efe3d2;
+  border: 1px solid #d3b58b;
+  border-radius: 4px;
+  color: #493326;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.menu-toggle:hover,
+.menu-toggle.is-open {
+  background: #38271e;
+  color: #f8efe1;
+  border-color: #38271e;
+}
+
+/* MOBILE MENU */
+
+.mobile-menu {
+  display: none;
+  overflow: hidden;
+  background: #faf7f0;
+  border-top: 1px solid rgba(190, 151, 98, 0.3);
+}
+
+.mobile-menu-inner {
+  padding: 28px 7% 30px;
+}
+
+.mobile-menu-label {
+  display: block;
+  margin-bottom: 17px;
+  color: #a47746;
+  font-family: var(--sans, "DM Sans", Arial, sans-serif);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+}
+
+.mobile-menu .nav-link {
+  width: 100%;
+  min-height: 52px;
+  justify-content: space-between;
+  border-bottom: 1px solid #e8dccb;
+  color: #49382c;
+  font-size: 13px;
+  letter-spacing: 0.1em;
+}
+
+.mobile-menu .nav-link svg {
+  color: #b78a57;
+  opacity: 0;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.mobile-menu .nav-link:hover svg,
+.mobile-menu .nav-link.active svg {
+  opacity: 1;
+  transform: translate(3px, -3px);
+}
+
+.mobile-menu .nav-link.active {
+  color: #a47746;
+}
+
+/* MOBILE BOOK SESSION CTA */
+
+.mobile-book-btn {
+  min-height: 54px;
+  margin-top: 25px;
+  padding: 0 19px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #39291f;
+  border: 1px solid #39291f;
+  color: #f8efe1;
+  font-family: var(--sans, "DM Sans", Arial, sans-serif);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.13em;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.mobile-book-btn:hover {
+  background: linear-gradient(135deg, #d7b47e, #bd9058);
+  border-color: #bd9058;
+  color: #34251b;
+}
+
+.mobile-menu-note {
+  margin: 23px 0 0;
+  color: #987b5e;
+  font-family: var(--heading, Georgia, serif);
+  font-size: 15px;
+  font-style: italic;
+}
+
+/* TABLET */
+
+@media (max-width: 1100px) {
+  .navbar-inner {
+    padding: 0 5%;
+    gap: 20px;
+  }
+
+  .desktop-nav {
+    gap: 15px;
+  }
+
+  .desktop-nav .nav-link {
+    font-size: 10px;
+  }
+
+  .logo-name {
+    font-size: 27px;
+  }
+
+  .nav-cta {
+    padding-left: 15px;
+    gap: 10px;
+    font-size: 9px;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 850px) {
+  .navbar-inner {
+    min-height: 78px;
+    padding: 0 6%;
+  }
+
+  .desktop-nav,
+  .navbar-inner > .nav-cta {
+    display: none;
+  }
+
+  .menu-toggle {
+    display: flex;
+  }
+
+  .mobile-menu {
+    display: block;
+  }
+
+  .logo-name {
+    font-size: 27px;
+  }
+
+  .logo-subtitle {
+    font-size: 7px;
+    margin-top: 7px;
+  }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 420px) {
+  .navbar-inner {
+    min-height: 72px;
+    padding: 0 5%;
+  }
+
+  .logo-name {
+    font-size: 24px;
+  }
+
+  .menu-toggle {
+    width: 41px;
+    height: 41px;
+  }
+
+  .mobile-menu-inner {
+    padding-left: 6%;
+    padding-right: 6%;
+  }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+  .navbar *,
+  .navbar *::before,
+  .navbar *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

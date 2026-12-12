@@ -1,0 +1,171 @@
+.classes-page {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: calc(var(--nav-h, 90px) + 56px) 32px 96px;
+}
+
+.classes-head { text-align: center; margin-bottom: 40px; }
+.classes-head h1 { margin: 0 0 12px; font-size: clamp(36px, 5vw, 56px); letter-spacing: -1px; }
+.classes-head p { color: var(--text); font-size: 1.05rem; }
+
+/* TOOLBAR */
+.classes-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 56px;
+}
+
+.classes-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 260px;
+  padding: 12px 18px;
+  background: var(--surface-light);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  color: var(--text);
+}
+.classes-search input {
+  flex: 1;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--text-h);
+}
+.classes-search:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(196, 154, 108, 0.2); }
+
+.classes-filters { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.filter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 18px;
+  border-radius: 12px;
+  border: 1px solid var(--accent);
+  background: transparent;
+  color: var(--accent-dark);
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+.filter-chip:hover { background: rgba(196, 154, 108, 0.12); }
+.filter-chip.is-active { background: var(--dark); border-color: var(--dark); color: var(--accent-light); }
+
+/* GRID */
+.classes-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px 28px;
+  padding-top: 14px; /* badge ke liye jagah */
+}
+
+.cls-card {
+  overflow: visible;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 36px 30px 30px;
+  background: var(--surface-light);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  transition: box-shadow 0.25s, transform 0.25s;
+}
+.cls-card:hover { box-shadow: var(--shadow-hover); transform: translateY(-3px); }
+
+.cls-badge {
+  position: absolute;
+  top: -14px;
+  left: 28px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 16px;
+  border-radius: 999px;
+  background: var(--dark);
+  color: var(--accent-light);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.cls-card h3 { margin: 0 0 12px; font-size: 1.6rem; }
+.cls-desc { color: var(--text); line-height: 1.6; font-size: 0.97rem; min-height: 4.8em; }
+
+.cls-meta {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 18px 0;
+  color: var(--text);
+  font-size: 0.9rem;
+}
+.cls-meta span { display: inline-flex; align-items: center; gap: 7px; }
+
+.cls-level {
+  padding: 5px 16px;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  color: var(--accent-dark);
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.cls-points {
+  width: 100%;
+  list-style: none;
+  margin: 22px 0;
+  padding: 0;
+  text-align: left;
+  display: grid;
+  gap: 10px;
+  color: var(--text-h);
+}
+.cls-points li { position: relative; padding-left: 22px; }
+.cls-points li::before {
+  content: "";
+  position: absolute;
+  left: 2px; top: 0.6em;
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.cls-foot { width: 100%; margin-top: auto; padding-top: 22px; border-top: 1px solid var(--border); display: flex; justify-content: center; }
+
+.cls-book {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 28px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--dark);
+  color: var(--accent-light);
+  font-weight: 700;
+  font-size: 0.92rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.cls-book:hover { background: var(--accent-dark); color: #fff; }
+
+.classes-empty { text-align: center; padding: 64px 16px; display: grid; gap: 12px; justify-items: center; }
+
+.classes-page a:focus-visible,
+.classes-page button:focus-visible { outline: 2px solid var(--accent-dark); outline-offset: 3px; }
+
+/* RESPONSIVE */
+@media (max-width: 1024px) { .classes-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 680px) {
+  .classes-page { padding: calc(var(--nav-h, 90px) + 32px) 16px 72px; }
+  .classes-grid { grid-template-columns: 1fr; }
+  .classes-search { width: 100%; }
+  .cls-desc { min-height: 0; }
+}

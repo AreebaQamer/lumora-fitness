@@ -1,0 +1,100 @@
+.mem-page { width: 100%; max-width: 1200px; margin: 0 auto; padding: calc(var(--nav-h, 90px) + 56px) 32px 96px; }
+
+.mem-head { text-align: center; margin-bottom: 36px; }
+.mem-head h1 { margin: 0 0 14px; font-size: clamp(38px, 5.5vw, 62px); letter-spacing: -1.2px; }
+.mem-head p { max-width: 52ch; margin: 0 auto; font-size: 1.05rem; line-height: 1.6; }
+
+/* TOGGLE */
+.mem-toggle { display: flex; width: fit-content; margin: 0 auto 56px; padding: 6px; gap: 4px; background: var(--surface); border-radius: 999px; }
+.mem-toggle button {
+  display: grid; justify-items: center; padding: 10px 24px; border: 0; border-radius: 999px;
+  background: transparent; color: var(--text-h); font-weight: 600; font-size: 0.95rem; cursor: pointer; transition: background 0.2s, color 0.2s;
+}
+.mem-toggle button small { font-size: 0.72rem; font-weight: 600; color: var(--accent-dark); }
+.mem-toggle button.is-active { background: var(--dark); color: var(--accent-light); }
+.mem-toggle button.is-active small { color: var(--accent); }
+
+/* CARDS */
+.mem-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; align-items: stretch; padding-top: 16px; }
+.mem-card {
+  position: relative; display: flex; flex-direction: column; padding: 40px 32px 32px;
+  background: var(--surface-light); border: 1px solid var(--border); border-radius: 24px;
+  transition: box-shadow 0.25s, transform 0.25s;
+}
+.mem-card:hover { box-shadow: var(--shadow-hover); transform: translateY(-3px); }
+.mem-card h3 { margin: 0 0 8px; font-size: 1.8rem; }
+.mem-tagline { min-height: 3em; line-height: 1.5; }
+
+.mem-price { display: flex; align-items: baseline; gap: 8px; margin: 26px 0 4px; color: var(--text-h); }
+.mem-cur { font-size: 0.95rem; font-weight: 600; }
+.mem-price strong { font-family: var(--heading); font-size: clamp(2.4rem, 4vw, 3rem); font-weight: 600; letter-spacing: -1px; }
+.mem-per { font-size: 0.9rem; color: var(--text); }
+.mem-was { font-size: 0.82rem; color: var(--accent-dark); text-decoration: line-through; text-decoration-color: rgba(155, 112, 72, 0.5); }
+
+.mem-list { list-style: none; margin: 28px 0 32px; padding: 26px 0 0; border-top: 1px solid var(--border); display: grid; gap: 14px; }
+.mem-list li { display: flex; gap: 12px; align-items: flex-start; color: var(--text-h); line-height: 1.4; }
+.mem-list svg { flex-shrink: 0; margin-top: 2px; color: var(--accent-dark); }
+
+.mem-btn {
+  margin-top: auto; display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  padding: 14px 28px; border-radius: 999px; background: var(--dark); color: var(--accent-light);
+  font-weight: 700; font-size: 0.95rem; transition: background 0.2s, color 0.2s;
+}
+.mem-btn:hover { background: var(--accent-dark); color: #fff; }
+
+/* FEATURED */
+.mem-card.is-featured { background: var(--dark); border-color: var(--dark); color: rgba(226, 199, 162, 0.78); transform: translateY(-14px); box-shadow: var(--shadow-hover); }
+.mem-card.is-featured:hover { transform: translateY(-17px); }
+.mem-card.is-featured h3, .mem-card.is-featured .mem-price { color: var(--accent-light); }
+.mem-card.is-featured .mem-per, .mem-card.is-featured .mem-was { color: rgba(226, 199, 162, 0.7); }
+.mem-card.is-featured .mem-list { border-color: rgba(226, 199, 162, 0.2); }
+.mem-card.is-featured .mem-list li { color: #fff; }
+.mem-card.is-featured .mem-list svg { color: var(--accent); }
+.mem-card.is-featured .mem-btn { background: var(--accent); color: var(--dark); }
+.mem-card.is-featured .mem-btn:hover { background: var(--accent-light); color: var(--dark); }
+.mem-badge {
+  position: absolute; top: -15px; left: 50%; transform: translateX(-50%);
+  display: inline-flex; align-items: center; gap: 6px; padding: 7px 16px; border-radius: 999px;
+  background: var(--accent); color: var(--dark); font-size: 0.8rem; font-weight: 700; white-space: nowrap;
+}
+.mem-pt { text-align: center; margin-top: 40px; }
+
+/* COMPARE */
+.mem-compare { margin-top: 96px; }
+.mem-compare h2 { text-align: center; margin: 0 0 36px; }
+.mem-table-wrap { overflow-x: auto; background: var(--surface-light); border: 1px solid var(--border); border-radius: 20px; }
+.mem-compare table { width: 100%; min-width: 560px; border-collapse: collapse; }
+.mem-compare th, .mem-compare td { padding: 18px 20px; text-align: center; border-bottom: 1px solid var(--border); }
+.mem-compare tbody tr:last-child th, .mem-compare tbody tr:last-child td { border-bottom: 0; }
+.mem-compare thead th { font-family: var(--heading); font-size: 1.2rem; color: var(--text-h); font-weight: 600; }
+.mem-compare tbody th { text-align: left; font-weight: 500; color: var(--text-h); }
+.mem-compare .is-featured { background: rgba(196, 154, 108, 0.12); }
+.mem-yes { color: var(--accent-dark); }
+.mem-no { color: var(--border); }
+.mem-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+/* PERKS */
+.mem-perks { margin-top: 88px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+.mem-perks div { padding-top: 22px; border-top: 2px solid var(--accent); }
+.mem-perks h3 { margin: 0 0 8px; font-size: 1.35rem; }
+.mem-perks p { line-height: 1.6; }
+
+/* CTA */
+.mem-cta { margin-top: 96px; padding: 60px 24px; text-align: center; background: var(--dark); border-radius: 28px; display: grid; justify-items: center; gap: 14px; }
+.mem-cta h2 { margin: 0; color: var(--accent-light); }
+.mem-cta p { color: rgba(226, 199, 162, 0.8); }
+.mem-cta .mem-btn { margin-top: 10px; background: var(--accent); color: var(--dark); }
+.mem-cta .mem-btn:hover { background: var(--accent-light); color: var(--dark); }
+
+.mem-page a:focus-visible, .mem-page button:focus-visible { outline: 2px solid var(--accent-dark); outline-offset: 3px; }
+
+@media (max-width: 980px) {
+  .mem-grid { grid-template-columns: 1fr; max-width: 480px; margin: 0 auto; gap: 36px; }
+  .mem-card.is-featured, .mem-card.is-featured:hover { transform: none; }
+  .mem-tagline { min-height: 0; }
+  .mem-perks { grid-template-columns: 1fr; gap: 28px; }
+}
+@media (max-width: 560px) {
+  .mem-page { padding: calc(var(--nav-h, 90px) + 32px) 16px 72px; }
+  .mem-toggle button { padding: 10px 14px; font-size: 0.85rem; }
+}
